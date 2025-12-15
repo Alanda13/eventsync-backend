@@ -13,6 +13,10 @@ app.use("/api", router);
 
 const PORT = process.env.PORT || 3333;
 
+import { initDatabase } from "./persistence/database/init.js";
+
+await initDatabase();
+
 app.listen(PORT, () => {
   console.log(`🔥 EventSync API rodando na porta ${PORT}`);
 });

@@ -4,6 +4,6 @@ export class ListEventsUseCase {
   }
 
   async execute() {
-    return this.eventRepo.listPublic();
+    return await this.eventRepo.listAll();
   }
 }
