@@ -8,17 +8,22 @@ export class RegisterUserUseCase {
 
   async execute({ nome, email, senha }) {
     const exist = await this.userRepo.findByEmail(email);
-    if (exist) throw new Error("E-mail já cadastrado");
-
+    if (exist) {
+      throw new Error("E-mail já cadastrado");
+    }
     const hash = await bcrypt.hash(senha, 10);
 
     const user = new User({
-      nome,
-      email,
-      senhaHash: hash,
+        nome,
+        email,
+        senhaHash: hash,
     });
-
     await this.userRepo.create(user);
-    return user;
+    
+    return {
+        id: user.id,
+        nome: user.nome,
+        email: user.email
+    };
   }
 }

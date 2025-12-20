@@ -10,7 +10,8 @@ export class CreateRegistrationUseCase {
     const event = await this.eventRepo.findById(eventoId);
     if (!event) throw new Error("Evento não encontrado");
 
-    const existing = await this.registrationRepo.findByUserAndEvent(usuarioId, eventoId);
+    // CORREÇÃO: Nome do método deve bater com o RegistrationRepositorySQLite
+    const existing = await this.registrationRepo.findByUserIdAndEventId(usuarioId, eventoId);
     if (existing) throw new Error("Você já está inscrito neste evento");
 
     let status = "pendente";
@@ -18,7 +19,6 @@ export class CreateRegistrationUseCase {
     if (!event.exigeAprovacao && event.tipo === "gratuito") {
       status = "aprovada";
     }
-
     if (event.tipo === "pago") {
       status = "aguardando_pagamento";
     }

@@ -1,11 +1,10 @@
-import { UserRepositoryMemory } from "../../persistence/repositories/UserRepositoryMemory.js";
-
 import { AddPointsUseCase } from "../../application/usecases/AddPointsUseCase.js";
 import { GetRankingUseCase } from "../../application/usecases/GetRankingUseCase.js";
 import { GetTop10UseCase } from "../../application/usecases/GetTop10UseCase.js";
 import { GetUserRankUseCase } from "../../application/usecases/GetUserRankUseCase.js";
+import { UserRepositorySQLite } from "../../persistence/repositories/UserRepositorySQLite.js";
 
-const userRepo = new UserRepositoryMemory();
+const userRepo = new UserRepositorySQLite();
 
 export class RankingController {
 

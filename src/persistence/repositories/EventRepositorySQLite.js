@@ -11,6 +11,7 @@ export class EventRepositorySQLite extends EventRepository {
       dataInicio,
       dataFim,
       tipo,
+      preco,
       exigeAprovacao,
       organizadorId,
     } = event;
@@ -18,15 +19,7 @@ export class EventRepositorySQLite extends EventRepository {
     await db.run(
       `
       INSERT INTO events (
-        id,
-        titulo,
-        descricao,
-        local,
-        dataInicio,
-        dataFim,
-        tipo,
-        exigeAprovacao,
-        organizadorId
+        id, titulo, descricao, local, dataInicio, dataFim, tipo,preco, exigeAprovacao, organizadorId
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
       [
@@ -37,6 +30,7 @@ export class EventRepositorySQLite extends EventRepository {
         dataInicio,
         dataFim,
         tipo,
+        preco,
         exigeAprovacao ? 1 : 0,
         organizadorId,
       ]
@@ -49,13 +43,7 @@ export class EventRepositorySQLite extends EventRepository {
     await db.run(
       `
       UPDATE events SET
-        titulo = ?,
-        descricao = ?,
-        local = ?,
-        dataInicio = ?,
-        dataFim = ?,
-        tipo = ?,
-        exigeAprovacao = ?
+        titulo = ?, descricao = ?, local = ?, dataInicio = ?, dataFim = ?, tipo = ?, exigeAprovacao = ?
       WHERE id = ?
       `,
       [
@@ -65,6 +53,7 @@ export class EventRepositorySQLite extends EventRepository {
         event.dataInicio,
         event.dataFim,
         event.tipo,
+        preco,
         event.exigeAprovacao ? 1 : 0,
         event.id,
       ]
@@ -74,30 +63,18 @@ export class EventRepositorySQLite extends EventRepository {
   }
 
   async findById(id) {
-    const event = await db.get(
-      `SELECT * FROM events WHERE id = ?`,
-      [id]
-    );
-
-    return event || null;
+    // Retornamos um objeto mapeado para garantir que o campo seja 'organizadorId'
+    const row = await db.get(`SELECT * FROM events WHERE id = ?`, [id]);
+    if (!row) return null;
+    return { ...row, exigeAprovacao: !!row.exigeAprovacao };
   }
 
   async listAll() {
-    const events = await db.all(
-      `SELECT * FROM events ORDER BY dataInicio ASC`
-    );
-
-    return events;
+    const events = await db.all(`SELECT * FROM events ORDER BY dataInicio ASC`);
+    return events.map(e => ({ ...e, exigeAprovacao: !!e.exigeAprovacao }));
   }
 
   async listPublic() {
-    // ⚠️ IMPORTANTE:
-    // por enquanto NÃO filtra nada
-    // isso evita erro de coluna inexistente (status, publicado, etc)
-    const events = await db.all(
-      `SELECT * FROM events ORDER BY dataInicio ASC`
-    );
-
-    return events;
+    return await this.listAll();
   }
 }

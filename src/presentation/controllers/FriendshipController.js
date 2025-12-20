@@ -1,11 +1,12 @@
-import { UserRepositoryMemory } from "../../persistence/repositories/UserRepositoryMemory.js";
+
 import { FriendshipRepositoryMemory } from "../../persistence/repositories/FriendshipRepositoryMemory.js";
 
 import { SendFriendRequestUseCase } from "../../application/usecases/SendFriendRequestUseCase.js";
 import { AcceptFriendRequestUseCase } from "../../application/usecases/AcceptFriendRequestUseCase.js";
 import { RejectFriendRequestUseCase } from "../../application/usecases/RejectFriendRequestUseCase.js";
+import { UserRepositorySQLite } from "../../persistence/repositories/UserRepositorySQLite.js";
 
-const userRepo = new UserRepositoryMemory();
+const userRepo = new UserRepositorySQLite();
 const friendshipRepo = new FriendshipRepositoryMemory();
 
 export class FriendshipController {

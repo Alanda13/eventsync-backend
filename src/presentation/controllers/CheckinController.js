@@ -1,14 +1,15 @@
 import { EventRepositoryMemory } from "../../persistence/repositories/EventRepositoryMemory.js";
 import { RegistrationRepositoryMemory } from "../../persistence/repositories/RegistrationRepositoryMemory.js";
-import { UserRepositoryMemory } from "../../persistence/repositories/UserRepositoryMemory.js";
 import { GetRegistrationCardUseCase } from "../../application/usecases/GetRegistrationCardUseCase.js";
 import { CheckinUseCase } from "../../application/usecases/CheckinUseCase.js";
 import { CheckinController } from "../controllers/CheckinController.js";
 import { authMiddleware } from "../middlewares/auth.js";
+import { UserRepositorySQLite } from "../../persistence/repositories/UserRepositorySQLite.js";
+
+const userRepo = new UserRepositorySQLite();
 
 const eventRepo = new EventRepositoryMemory();
 const regRepo = new RegistrationRepositoryMemory();
-const userRepo = new UserRepositoryMemory();
 
 export class CheckinController {
   static async getCard(req, res) {

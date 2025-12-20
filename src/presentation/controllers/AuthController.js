@@ -1,10 +1,8 @@
 import { RegisterUserUseCase } from "../../application/usecases/RegisterUserUseCase.js";
 import { LoginUserUseCase } from "../../application/usecases/LoginUserUseCase.js";
+import { UserRepositorySQLite } from "../../persistence/repositories/UserRepositorySQLite.js";
 
-import { UserRepositoryMemory } from "../../persistence/repositories/UserRepositoryMemory.js";
-
-const userRepo = new UserRepositoryMemory();
-
+const userRepo = new UserRepositorySQLite();
 export class AuthController {
   static async register(req, res) {
     try {
@@ -12,6 +10,7 @@ export class AuthController {
       const result = await usecase.execute(req.body);
       return res.status(201).json({ message: "Usuário registrado", result });
     } catch (e) {
+      console.error("ERRO NO CADASTRO:", e);  //PRA TESTAR
       return res.status(400).json({ error: e.message });
     }
   }

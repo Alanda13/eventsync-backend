@@ -1,15 +1,16 @@
 import { EventRepositoryMemory } from "../../persistence/repositories/EventRepositoryMemory.js";
 import { RegistrationRepositoryMemory } from "../../persistence/repositories/RegistrationRepositoryMemory.js";
-import { UserRepositoryMemory } from "../../persistence/repositories/UserRepositoryMemory.js";
 
 import { GenerateCertificateUseCase } from "../../application/usecases/GenerateCertificateUseCase.js";
+
 import fs from "fs";
 import path from "path";
+import { UserRepositorySQLite } from "../../persistence/repositories/UserRepositorySQLite.js";
+// E não esqueça de mudar a instância:
+const userRepo = new UserRepositorySQLite();
 
 const eventRepo = new EventRepositoryMemory();
 const regRepo = new RegistrationRepositoryMemory();
-const userRepo = new UserRepositoryMemory();
-
 export class CertificateController {
   static async generate(req, res) {
     try {

@@ -113,3 +113,13 @@ router.get(
   authMiddleware,
   RankingController.myPosition
 );
+router.get(
+  "/registrations/me",
+  authMiddleware,
+  RegistrationController.listMyRegistrations
+);
+router.put(
+  "/registrations/:id/confirm-payment",
+  authMiddleware,
+  RegistrationController.confirmPayment
+);
